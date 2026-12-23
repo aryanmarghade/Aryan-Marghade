@@ -19,6 +19,16 @@ export function CertificateLightboxModal({
     [certificate]
   );
 
+  const previewUrl = certificate?.imageUrl ?? svgDataUrl;
+  const openUrl = certificate?.pdfUrl ?? certificate?.verifyUrl ?? '#';
+  const downloadUrl = certificate?.pdfUrl ?? svgDataUrl;
+  const downloadFilename = certificate
+    ? certificate.pdfUrl
+      ? `${certificate.id}-certificate.pdf`
+      : `${certificate.id}-certificate.svg`
+    : '';
+  const hasPdf = Boolean(certificate?.pdfUrl);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) {
@@ -95,9 +105,13 @@ export function CertificateLightboxModal({
 
           {/* Certificate Image Preview */}
           <div className="overflow-y-auto px-6 py-5 sm:px-7">
-            <div className="overflow-hidden rounded-xl border border-[var(--divider)] bg-[#09090B]">
+            <div
+              className={`overflow-hidden rounded-xl border border-[var(--divider)] ${
+                certificate.imageUrl ? 'bg-white' : 'bg-[#09090B]'
+              }`}
+            >
               <img
-                src={svgDataUrl}
+                src={previewUrl}
                 alt={`Full preview of ${certificate.title} certificate`}
                 className="h-auto w-full object-contain"
               />
@@ -122,24 +136,24 @@ export function CertificateLightboxModal({
           {/* Footer Actions */}
           <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[var(--divider)] bg-[var(--bg-secondary)] px-6 py-4 sm:px-7">
             <a
-              href={certificate.verifyUrl}
+              href={openUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-testid="cert-open-new-tab-link"
               className="btn-surface inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase"
             >
               <ExternalLink className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
-              <span>Open in New Tab</span>
+              <span>{hasPdf ? 'Open PDF' : 'Open in New Tab'}</span>
             </a>
 
             <a
-              href={svgDataUrl}
-              download={`${certificate.id}-certificate.svg`}
+              href={downloadUrl}
+              download={downloadFilename}
               data-testid="cert-download-link"
               className="btn-accent inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs font-semibold tracking-wider uppercase"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
-              <span>Download</span>
+              <span>{hasPdf ? 'Download PDF' : 'Download'}</span>
             </a>
           </div>
         </div>

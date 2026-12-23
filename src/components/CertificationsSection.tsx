@@ -205,7 +205,8 @@ export function CertificationsSection({
           } ${isDragging ? 'is-dragging' : ''}`}
         >
           {renderedItems.map((cert, idx) => {
-            const previewUrl = buildCertificateSvgDataUrl(cert);
+            const previewUrl = cert.imageUrl ?? buildCertificateSvgDataUrl(cert);
+            const hasImageAsset = Boolean(cert.imageUrl);
             const isDuplicate = shouldLoop && idx >= filteredCerts.length;
 
             return (
@@ -232,12 +233,18 @@ export function CertificationsSection({
                 className="glass-card group flex w-[320px] shrink-0 cursor-pointer flex-col overflow-clip rounded-2xl sm:w-[376px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
                 {/* Certificate Graphic Preview */}
-                <div className="relative aspect-[3/2] w-full overflow-hidden border-b border-[var(--divider)] bg-[#09090B]">
+                <div
+                  className={`relative aspect-[3/2] w-full overflow-hidden border-b border-[var(--divider)] ${
+                    hasImageAsset ? 'bg-white' : 'bg-[#09090B]'
+                  }`}
+                >
                   <img
                     src={previewUrl}
                     alt={`${cert.title} certificate issued by ${cert.issuer}`}
                     draggable={false}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                      hasImageAsset ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                   <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-black/75 px-2.5 py-1 font-mono text-[10px] font-semibold text-emerald-300 backdrop-blur-md">
                     <Maximize2 className="h-3 w-3" aria-hidden="true" />

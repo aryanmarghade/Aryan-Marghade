@@ -197,7 +197,7 @@ export const TERMINAL_BOOT_STEPS: TerminalBootStep[] = [
     id: 'skills',
     atMs: 1780,
     prefix: '[OK]',
-    text: 'Loading 24 stack modules & 4 verified credentials',
+    text: 'Loading 24 stack modules & 5 verified credentials',
     tone: 'ok',
   },
   {

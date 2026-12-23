@@ -105,21 +105,28 @@ test('EDUCATION_DATA includes SIT Nagpur B.Tech CSE (2025 – 2029 · ACTIVE) an
   assert.equal(PROFILE.portrait, '/assets/aistudio/image_d2b0c661.png');
 });
 
-test('certificationsData filtering and category counts match all 4 certificates', () => {
-  assert.equal(certificationsData.length, 4);
-  assert.equal(filterCertifications(certificationsData, 'All').length, 4);
-  assert.equal(filterCertifications(certificationsData, 'Cybersecurity').length, 1);
+test('certificationsData filtering and category counts match all 5 certificates', () => {
+  assert.equal(certificationsData.length, 5);
+  assert.equal(filterCertifications(certificationsData, 'All').length, 5);
+  assert.equal(filterCertifications(certificationsData, 'Cybersecurity').length, 2);
   assert.equal(filterCertifications(certificationsData, 'AI / ML').length, 1);
   assert.equal(filterCertifications(certificationsData, 'Development').length, 1);
   assert.equal(filterCertifications(certificationsData, 'Programs').length, 1);
 
   assert.deepEqual(getCertificationCounts(certificationsData), {
-    All: 4,
-    Cybersecurity: 1,
+    All: 5,
+    Cybersecurity: 2,
     'AI / ML': 1,
     Development: 1,
     Programs: 1,
   });
+
+  const cyberverse = certificationsData.find((c) => c.id === 'cyberverse-3-iit-bombay');
+  assert.ok(cyberverse);
+  assert.equal(cyberverse.credentialId, 'CERT-20261219-90E86641');
+  assert.equal(cyberverse.pdfUrl, '/assets/aistudio/cert-20261219-90e86641_e6839903.pdf');
+  assert.equal(cyberverse.imageUrl, '/assets/aistudio/cert-20261219-90e86641-preview.png');
+  assert.equal(cyberverse.verifyUrl, '/assets/aistudio/cert-20261219-90e86641_e6839903.pdf');
 });
 
 test('eventsData includes all 5 major events and marquee items', () => {
@@ -143,7 +150,9 @@ test('computeParallaxOffset clamps portrait parallax within +/-6px', () => {
 });
 
 test('buildCertificateSvgDataUrl produces a valid SVG data URI containing credential metadata', () => {
-  const url = buildCertificateSvgDataUrl(certificationsData[0]);
+  const cs50 = certificationsData.find((c) => c.id === 'cs50-cybersecurity');
+  assert.ok(cs50);
+  const url = buildCertificateSvgDataUrl(cs50);
   assert.ok(url.startsWith('data:image/svg+xml;charset=utf-8,'));
   const decoded = decodeURIComponent(url.replace('data:image/svg+xml;charset=utf-8,', ''));
   assert.ok(decoded.includes('HARVARDX-CS50CYB-2026'));

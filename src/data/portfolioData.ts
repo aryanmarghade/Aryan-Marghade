@@ -115,6 +115,8 @@ export interface CertificationItem {
   skills: string[];
   accentColor: string;
   verifyUrl: string;
+  imageUrl?: string;
+  pdfUrl?: string;
 }
 
 export interface EventFeatureItem {
@@ -625,6 +627,21 @@ export const CERTIFICATION_FILTERS: CertificationCategory[] = [
 ];
 
 export const certificationsData: CertificationItem[] = [
+  {
+    id: 'cyberverse-3-iit-bombay',
+    title: 'CYBERVERSE 3.0 — Cyber Security Workshop',
+    issuer: 'Techfest, IIT Bombay · Craw Cyber Security',
+    category: 'Cybersecurity',
+    issued: 'December 2026',
+    credentialId: 'CERT-20261219-90E86641',
+    summary:
+      'Attended the CYBERVERSE 3.0 Cyber Security Workshop held on 17th December 2026 at Techfest, IIT Bombay, in association with Craw Cyber Security (partners: EC-Council, Red Hat, Cisco, OffSec, CertNexus, CompTIA).',
+    skills: ['Cyber Security', 'Techfest IIT Bombay', 'Craw Security', 'OffSec & EC-Council'],
+    accentColor: '#38bdf8',
+    verifyUrl: '/assets/aistudio/cert-20261219-90e86641_e6839903.pdf',
+    imageUrl: '/assets/aistudio/cert-20261219-90e86641-preview.png',
+    pdfUrl: '/assets/aistudio/cert-20261219-90e86641_e6839903.pdf',
+  },
   {
     id: 'cs50-cybersecurity',
     title: "CS50's Introduction to Cybersecurity",
